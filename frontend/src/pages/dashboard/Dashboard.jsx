@@ -1,10 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
-import { Users, MessageSquare, Target, Megaphone, TrendingUp, CheckCircle, Eye, AlertCircle, ArrowUpRight, ArrowDownRight, Activity } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Users, MessageSquare, Target, Megaphone, CheckCircle, Eye, AlertCircle, ArrowUpRight, ArrowDownRight, Activity } from 'lucide-react';
 import dashboardService from '../../services/dashboardService';
-import Loader, { SkeletonCard } from '../../components/common/Loader';
+import Loader from '../../components/common/Loader';
 import { cn } from '../../utils/cn';
-import dayjs from 'dayjs';
+
+const timeAgo = (date) => {
+  if (!date) return '';
+  const diff = Math.floor((Date.now() - new Date(date)) / 1000);
+  if (diff < 60) return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  return `${Math.floor(diff / 86400)}d ago`;
+};
 
 const ranges = [
   { label: '7 Days', value: '7d' },
@@ -159,7 +167,7 @@ const Dashboard = () => {
                     <p className="text-sm font-medium text-surface-800 truncate">{conv.contact?.name || conv.contact?.phone || 'Unknown'}</p>
                     <p className="text-xs text-surface-400 truncate">{conv.lastMessage || 'No message'}</p>
                   </div>
-                  <span className="text-2xs text-surface-400 shrink-0 ml-auto">{dayjs(conv.lastMessageAt).fromNow?.() || ''}</span>
+                  <span className="text-2xs text-surface-400 shrink-0 ml-auto">{timeAgo(conv.lastMessageAt)}</span>
                 </div>
               ))}
             </div>

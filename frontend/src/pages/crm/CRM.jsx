@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Target, LayoutKanban, CheckSquare, TrendingUp, Users, Award } from 'lucide-react';
+import { Target, Kanban, CheckSquare, TrendingUp, Users, Award } from 'lucide-react';
 import crmService from '../../services/crmService';
 
 const CRM = () => {
