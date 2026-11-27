@@ -9,26 +9,24 @@ const { startFollowupJob } = require('./jobs/followupJob');
 const { startSubscriptionJob } = require('./jobs/subscriptionJob');
 const { startReportJob } = require('./jobs/reportJob');
 
+// On Vercel, this file is not the entry point (api/index.js is)
+// This runs only in local/traditional server environments
 const server = http.createServer(app);
 
-// Initialize Socket.io
 initSocket(server);
 initChatSocket();
 
-// Start cron jobs
 startCampaignJob();
 startFollowupJob();
 startSubscriptionJob();
 startReportJob();
 
-// Connect to MongoDB and start server
 const startServer = async () => {
   try {
     await connectDB();
     server.listen(env.PORT, () => {
-      console.log(`✅ Server running in ${env.NODE_ENV} mode on port ${env.PORT}`);
+      console.log(`✅ Server running on port ${env.PORT}`);
       console.log(`🚀 API: http://localhost:${env.PORT}/api`);
-      console.log(`💚 Health: http://localhost:${env.PORT}/health`);
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error.message);
@@ -38,19 +36,5 @@ const startServer = async () => {
 
 startServer();
 
-// Graceful shutdown
-process.on('SIGTERM', () => {
-  console.log('SIGTERM received. Closing server gracefully...');
-  server.close(() => {
-    console.log('Server closed.');
-    process.exit(0);
-  });
-});
-
-process.on('SIGINT', () => {
-  console.log('SIGINT received. Closing server gracefully...');
-  server.close(() => {
-    console.log('Server closed.');
-    process.exit(0);
-  });
-});
+process.on('SIGTERM', () => server.close(() => process.exit(0)));
+process.on('SIGINT', () => server.close(() => process.exit(0)));
