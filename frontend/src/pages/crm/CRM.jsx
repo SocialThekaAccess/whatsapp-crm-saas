@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Target, Kanban, CheckSquare, TrendingUp, Users, Award } from 'lucide-react';
+import { Target, LayoutDashboard, CheckSquare, TrendingUp, Users, Award } from 'lucide-react';
 import crmService from '../../services/crmService';
 
 const CRM = () => {
@@ -20,14 +20,14 @@ const CRM = () => {
 
   const sections = [
     { to: '/crm/leads', icon: Target, title: 'Leads', desc: 'Manage and track all your sales leads', color: 'bg-brand-500', stat: stats.total, statLabel: 'total leads' },
-    { to: '/crm/pipeline', icon: LayoutKanban, title: 'Pipeline', desc: 'Visual Kanban board for your sales pipeline', color: 'bg-amber-500', stat: stats.new, statLabel: 'new leads' },
+    { to: '/crm/pipeline', icon: LayoutDashboard, title: 'Pipeline', desc: 'Visual Kanban board for your sales pipeline', color: 'bg-amber-500', stat: stats.new, statLabel: 'new leads' },
     { to: '/crm/tasks', icon: CheckSquare, title: 'Tasks', desc: 'Follow-up reminders and task management', color: 'bg-emerald-500', stat: null, statLabel: null },
   ];
 
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold text-surface-900">CRM</h1>
+        <h1 className="text-lg md:text-xl font-semibold text-surface-900">CRM</h1>
         <p className="text-sm text-surface-500 mt-0.5">Customer Relationship Management</p>
       </div>
 
@@ -44,7 +44,7 @@ const CRM = () => {
               <s.icon className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-surface-900">{s.value}</p>
+              <p className="text-xl font-bold text-surface-900">{s.value}</p>
               <p className="text-xs text-surface-500">{s.label}</p>
             </div>
           </div>
@@ -53,8 +53,7 @@ const CRM = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {sections.map(s => (
-          <Link key={s.to} to={s.to}
-            className="card card-padding card-hover group">
+          <Link key={s.to} to={s.to} className="card card-padding card-hover group">
             <div className={`w-10 h-10 rounded-lg ${s.color} flex items-center justify-center mb-4`}>
               <s.icon className="w-5 h-5 text-white" />
             </div>
