@@ -56,7 +56,7 @@ const WhatsAppSettings = () => {
           <li>Go to <a href="https://developers.facebook.com" target="_blank" rel="noreferrer" className="underline">Meta for Developers</a> and create an App</li>
           <li>Add WhatsApp product and set up a Business Account</li>
           <li>Get your Phone Number ID and Permanent Access Token</li>
-          <li>Set up Webhook URL: <code className="bg-blue-100 px-1 rounded">{window.location.origin.replace('3001', '5000')}/api/webhooks/whatsapp</code></li>
+          <li>Set up Webhook URL: <code className="bg-blue-100 px-1 rounded break-all">{import.meta.env.VITE_API_URL || 'https://whatsapp-crm-saas-eight.vercel.app'}/api/webhooks/whatsapp</code></li>
           <li>Use your Webhook Verify Token below when configuring the webhook</li>
         </ol>
       </div>
