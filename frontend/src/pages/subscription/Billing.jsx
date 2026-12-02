@@ -1,33 +1,54 @@
 import React, { useEffect, useState } from 'react';
-import DataTable from '../../components/common/DataTable';
+import { Download, Receipt } from 'lucide-react';
+import subscriptionService from '../../services/subscriptionService';
+import Loader from '../../components/common/Loader';
 
 const Billing = () => {
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => {
-      setInvoices([
-        { _id: '1', date: '2024-11-01', amount: '₹3,538', plan: 'Growth', status: 'Paid' },
-        { _id: '2', date: '2024-10-01', amount: '₹3,538', plan: 'Growth', status: 'Paid' },
-        { _id: '3', date: '2024-09-01', amount: '₹3,538', plan: 'Growth', status: 'Paid' },
-      ]);
-      setLoading(false);
-    }, 400);
+    subscriptionService.getInvoices()
+      .then(d => setInvoices(d.payments || []))
+      .catch(() => setInvoices([]))
+      .finally(() => setLoading(false));
   }, []);
 
-  const columns = [
-    { key: 'date', label: 'Date' },
-    { key: 'plan', label: 'Plan' },
-    { key: 'amount', label: 'Amount' },
-    { key: 'status', label: 'Status', render: (v) => <span className="text-green-600 font-medium text-sm">{v}</span> },
-    { key: 'actions', label: '', render: () => <button className="text-blue-500 hover:underline text-sm">Download</button> },
-  ];
+  if (loading) return <Loader />;
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-xl font-bold text-gray-800">Billing History</h2>
-      <DataTable columns={columns} data={invoices} loading={loading} emptyMessage="No invoices found." />
+    <div className="flex flex-col gap-4 md:gap-6 max-w-2xl">
+      <div>
+        <h1 className="text-lg md:text-xl font-semibold text-surface-900">Billing History</h1>
+        <p className="text-xs md:text-sm text-surface-500">All past payments and invoices</p>
+      </div>
+
+      <div className="card overflow-hidden">
+        {invoices.length === 0 ? (
+          <div className="text-center py-14">
+            <Receipt className="w-10 h-10 mx-auto text-surface-200 mb-3" />
+            <p className="text-surface-400 text-sm">No invoices yet</p>
+          </div>
+        ) : (
+          <div className="divide-y divide-surface-100">
+            {invoices.map((inv, i) => (
+              <div key={inv._id || i} className="flex items-center gap-3 px-4 py-3">
+                <div className="w-9 h-9 rounded-lg bg-brand-50 flex items-center justify-center shrink-0">
+                  <Receipt className="w-4 h-4 text-brand-600" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-surface-800 text-sm">{inv.plan?.name || 'Plan'}</p>
+                  <p className="text-xs text-surface-400">{inv.paidAt ? new Date(inv.paidAt).toLocaleDateString() : '—'}</p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className="font-semibold text-surface-900 text-sm">₹{((inv.amount || 0) / 100).toLocaleString()}</p>
+                  <span className="badge-green text-2xs">Paid</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

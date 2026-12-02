@@ -50,10 +50,10 @@ const Pipeline = () => {
         </div>
       </div>
 
-      <div className="flex gap-4 overflow-x-auto pb-4">
+      <div className="flex gap-3 overflow-x-auto pb-4 -mx-1 px-1">
         {COLUMNS.map(col => (
           <div key={col.key}
-            className="flex flex-col min-w-[260px] max-w-[260px] bg-surface-100 rounded-xl overflow-hidden"
+            className="flex flex-col min-w-[240px] sm:min-w-[260px] max-w-[260px] bg-surface-100 rounded-xl overflow-hidden flex-shrink-0"
             onDragOver={e => e.preventDefault()}
             onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('leadId'); handleDrop(id, col.key); }}>
             {/* Column header */}

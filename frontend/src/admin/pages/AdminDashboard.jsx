@@ -1,47 +1,66 @@
 import React, { useEffect, useState } from 'react';
-import StatCard from '../../components/dashboard/StatCard';
-import ActivityChart from '../../components/dashboard/ActivityChart';
+import { Users, CreditCard, TrendingUp, DollarSign } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import adminService from '../../services/adminService';
 
 const AdminDashboard = () => {
-  const [stats, setStats] = useState({ users: 0, revenue: 0, activeSubscriptions: 0, mrr: 0 });
-  const [chartData, setChartData] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [revenue, setRevenue] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // TODO: adminService.getDashboardStats()
-    setStats({ users: 512, revenue: 1480000, activeSubscriptions: 348, mrr: 148000 });
-    setChartData([
-      { label: 'Jul', value: 55 }, { label: 'Aug', value: 65 },
-      { label: 'Sep', value: 70 }, { label: 'Oct', value: 80 },
-      { label: 'Nov', value: 90 }, { label: 'Dec', value: 100 },
-    ]);
+    Promise.all([adminService.getDashboard(), adminService.getRevenue()])
+      .then(([d, r]) => { setStats(d.stats); setRevenue(r.revenue || []); })
+      .catch(() => {}).finally(() => setLoading(false));
   }, []);
 
+  const statCards = [
+    { label: 'Total Users', value: stats?.users ?? 0, icon: Users, color: 'bg-blue-500' },
+    { label: 'Active Subscriptions', value: stats?.activeSubscriptions ?? 0, icon: CreditCard, color: 'bg-brand-500' },
+    { label: 'Total Revenue', value: stats?.totalRevenue ? `₹${((stats.totalRevenue) / 100).toLocaleString()}` : '₹0', icon: DollarSign, color: 'bg-emerald-500' },
+    { label: 'Workspaces', value: stats?.workspaces ?? 0, icon: TrendingUp, color: 'bg-amber-500' },
+  ];
+
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-xl font-bold text-gray-800">Admin Dashboard</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Total Users" value={stats.users.toLocaleString()} icon="👥" change="24 this week" changeType="up" />
-        <StatCard title="Active Subscriptions" value={stats.activeSubscriptions.toLocaleString()} icon="💳" change="12 new" changeType="up" />
-        <StatCard title="MRR" value={`₹${(stats.mrr / 1000).toFixed(0)}K`} icon="📈" change="8% growth" changeType="up" />
-        <StatCard title="Total Revenue" value={`₹${(stats.revenue / 100000).toFixed(1)}L`} icon="💰" change="All time" changeType="neutral" />
+    <div className="flex flex-col gap-4 md:gap-6">
+      <div>
+        <h1 className="text-lg md:text-xl font-semibold text-surface-900">Admin Dashboard</h1>
+        <p className="text-xs md:text-sm text-surface-500">Platform overview</p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <ActivityChart data={chartData} />
-        <div className="bg-white rounded-xl border border-gray-100 p-5">
-          <h3 className="text-sm font-semibold text-gray-700 mb-4">Plan Distribution</h3>
-          <ul className="space-y-3">
-            {[{ name: 'Starter', count: 180, pct: 52 }, { name: 'Growth', count: 130, pct: 37 }, { name: 'Enterprise', count: 38, pct: 11 }].map((p) => (
-              <li key={p.name}>
-                <div className="flex justify-between text-sm text-gray-600 mb-1">
-                  <span>{p.name}</span><span>{p.count} workspaces ({p.pct}%)</span>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        {statCards.map(s => (
+          <div key={s.label} className="card card-padding flex flex-col gap-2">
+            {loading ? <div className="skeleton h-16 rounded" /> : (
+              <>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-surface-500 truncate">{s.label}</span>
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${s.color}`}>
+                    <s.icon className="w-4 h-4 text-white" />
+                  </div>
                 </div>
-                <div className="w-full bg-gray-100 rounded-full h-2">
-                  <div className="bg-green-500 h-2 rounded-full" style={{ width: `${p.pct}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+                <p className="text-xl md:text-2xl font-bold text-surface-900">{s.value}</p>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="card card-padding">
+        <h3 className="font-semibold text-surface-800 text-sm md:text-base mb-4">Monthly Revenue</h3>
+        {loading ? <div className="skeleton h-40 rounded-lg" /> : revenue.length === 0 ? (
+          <p className="text-center text-surface-400 text-sm py-10">No revenue data yet</p>
+        ) : (
+          <ResponsiveContainer width="100%" height={180}>
+            <BarChart data={revenue} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+              <XAxis dataKey="_id" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+              <Tooltip formatter={v => [`₹${(v/100).toLocaleString()}`, 'Revenue']} contentStyle={{ fontSize: 12, borderRadius: 8 }} />
+              <Bar dataKey="total" fill="#7c3aed" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        )}
       </div>
     </div>
   );

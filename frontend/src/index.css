@@ -29,6 +29,8 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  /* Prevent horizontal overflow on mobile */
+  overflow-x: hidden;
 }
 
 body {
@@ -38,6 +40,9 @@ body {
   line-height: 1.5;
   color: #1f2937;
   background-color: #f9fafb;
+  overflow-x: hidden;
+  /* Safe area for mobile notch */
+  padding-env: safe-area-inset-top safe-area-inset-right safe-area-inset-bottom safe-area-inset-left;
 }
 
 /* ─── Scrollbar Styles ───────────────────────────────────────── */

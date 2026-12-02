@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Send, Search, MessageSquare, CheckCheck, Clock, User, RefreshCw, Circle } from 'lucide-react';
+import { Send, Search, MessageSquare, CheckCheck, Clock, User, RefreshCw, Circle, ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 import chatService from '../../services/chatService';
 import { useSocket } from '../../context/SocketContext';
@@ -20,6 +20,7 @@ const LiveChat = () => {
   const [msgLoading, setMsgLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('open');
+  const [showChat, setShowChat] = useState(false); // mobile: show chat panel
   const messagesEndRef = useRef(null);
   const { socket } = useSocket();
 
@@ -52,6 +53,7 @@ const LiveChat = () => {
 
   const selectConversation = async (conv) => {
     setSelected(conv);
+    setShowChat(true); // mobile: switch to chat view
     setMsgLoading(true);
     if (socket) socket.emit('join:conversation', { conversationId: conv._id });
     try {
@@ -93,8 +95,8 @@ const LiveChat = () => {
   return (
     <div className="flex h-[calc(100vh-9rem)] bg-white rounded-xl border border-surface-200 overflow-hidden shadow-card">
 
-      {/* Sidebar */}
-      <div className="w-[300px] shrink-0 border-r border-surface-200 flex flex-col">
+      {/* Sidebar — hidden on mobile when chat is open */}
+      <div className={cn('flex flex-col border-r border-surface-200', showChat ? 'hidden md:flex md:w-[280px] lg:w-[300px]' : 'w-full md:w-[280px] lg:w-[300px]')}>
         {/* Search */}
         <div className="p-3 border-b border-surface-100">
           <div className="relative">
@@ -152,8 +154,8 @@ const LiveChat = () => {
         </div>
       </div>
 
-      {/* Chat Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      {/* Chat Area — full width on mobile when open */}
+      <div className={cn('flex-1 flex flex-col min-w-0', !showChat && 'hidden md:flex')}>
         {!selected ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-3 text-surface-300">
             <MessageSquare className="w-12 h-12" />
@@ -164,6 +166,10 @@ const LiveChat = () => {
             {/* Chat header */}
             <div className="h-14 px-4 border-b border-surface-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
+                {/* Mobile back button */}
+                <button onClick={() => setShowChat(false)} className="md:hidden btn-ghost btn-icon -ml-1 mr-1">
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
                 <div className="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white text-xs font-semibold">
                   {selected.contact?.name?.[0]?.toUpperCase() || '?'}
                 </div>
