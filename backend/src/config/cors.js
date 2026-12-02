@@ -2,7 +2,6 @@ const env = require('./env');
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow if no origin (mobile apps, curl, Postman)
     if (!origin) return callback(null, true);
 
     const allowedExact = [
@@ -10,11 +9,11 @@ const corsOptions = {
       'http://localhost:3000',
       'http://localhost:3001',
       'http://localhost:5173',
+      'https://whatsapp-crm-saas-frontend.vercel.app',
+      'https://whatsapp-crm-saas-frontend-9ra1.vercel.app',
     ].filter(Boolean);
 
-    // Allow any vercel.app subdomain
     const isVercel = origin.endsWith('.vercel.app');
-    // Allow exact matches
     const isAllowed = allowedExact.includes(origin);
 
     if (isVercel || isAllowed) {
