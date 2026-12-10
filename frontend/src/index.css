@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap');
+/* Brand theme: White + Golden/Brown — no green, no blue, no purple */
 
 @tailwind base;
 @tailwind components;
@@ -6,9 +7,9 @@
 
 /* ─── CSS Custom Properties ─────────────────────────────────── */
 :root {
-  --brand-primary: #7c3aed;
-  --brand-primary-light: #ede9fe;
-  --brand-secondary: #a78bfa;
+  --brand-primary: #FFD700;
+  --brand-primary-light: #fffde0;
+  --brand-secondary: #fff480;
   --sidebar-width: 256px;
   --sidebar-collapsed-width: 68px;
   --topbar-height: 60px;
