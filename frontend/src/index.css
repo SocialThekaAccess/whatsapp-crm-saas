@@ -7,9 +7,9 @@
 
 /* ─── CSS Custom Properties ─────────────────────────────────── */
 :root {
-  --brand-primary: #FFD700;
-  --brand-primary-light: #fffde0;
-  --brand-secondary: #fff480;
+  --brand-primary: #6B3410;
+  --brand-primary-light: #f5e6d8;
+  --brand-secondary: #8B4513;
   --sidebar-width: 256px;
   --sidebar-collapsed-width: 68px;
   --topbar-height: 60px;
