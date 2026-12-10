@@ -135,12 +135,25 @@ const Home = () => {
       </section>
 
       {/* ── Stats ────────────────────────────── */}
-      <section className="bg-brand-800 py-12 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <section className="py-16 px-4 sm:px-6" style={{ background: 'linear-gradient(135deg, #1a0a02 0%, #3B1A07 50%, #6B3410 100%)' }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-5">
           {STATS.map(s => (
-            <div key={s.label}>
-              <p className="text-3xl md:text-4xl font-extrabold text-yellow-300">{s.number}</p>
-              <p className="text-brand-200 text-sm mt-1">{s.label}</p>
+            <div key={s.label}
+              className="text-center py-8 px-4 rounded-2xl relative overflow-hidden"
+              style={{
+                background: 'rgba(255,255,255,0.05)',
+                backdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,215,0,0.2)',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)',
+              }}>
+              {/* Inner glow */}
+              <div className="absolute inset-0 opacity-10 rounded-2xl"
+                style={{ background: 'radial-gradient(circle at 50% 0%, #FFD700, transparent 70%)' }} />
+              <p className="text-3xl md:text-4xl font-extrabold text-yellow-300 relative z-10"
+                style={{ textShadow: '0 0 20px rgba(255,215,0,0.5), 0 2px 4px rgba(0,0,0,0.5)' }}>
+                {s.number}
+              </p>
+              <p className="text-white/60 text-sm mt-1 relative z-10">{s.label}</p>
             </div>
           ))}
         </div>
@@ -220,21 +233,51 @@ const Home = () => {
       </section>
 
       {/* ── CTA ──────────────────────────────── */}
-      <section className="py-20 px-4 sm:px-6 bg-brand-800">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">Ready to Automate Your WhatsApp?</h2>
-          <p className="text-brand-200 mb-8 text-lg">Join 500+ businesses already using AutoCRM to generate leads and grow sales.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/register"
-              className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-brand-900 font-bold px-8 py-4 rounded-2xl text-base transition-colors shadow-lg">
-              Start Free Trial <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link to="/pricing"
-              className="inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-2xl text-base transition-colors border border-white/20">
-              View Plans
-            </Link>
+      <section className="py-20 px-4 sm:px-6 relative overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, #1a0a02 0%, #3B1A07 50%, #6B3410 100%)' }}>
+        {/* Glassy orbs */}
+        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10"
+          style={{ background: 'radial-gradient(circle, #FFD700, transparent 70%)' }} />
+        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full opacity-10"
+          style={{ background: 'radial-gradient(circle, #FFD700, transparent 70%)' }} />
+
+        <div className="max-w-3xl mx-auto text-center relative z-10">
+          {/* Glass card */}
+          <div className="rounded-3xl px-8 py-12 mb-2"
+            style={{
+              background: 'rgba(255,255,255,0.05)',
+              backdropFilter: 'blur(20px)',
+              border: '1px solid rgba(255,215,0,0.2)',
+              boxShadow: '0 25px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)',
+            }}>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4"
+              style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
+              Ready to Automate Your WhatsApp?
+            </h2>
+            <p className="text-white/60 mb-8 text-lg">Join 500+ businesses already using AutoCRM.</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/register"
+                className="inline-flex items-center justify-center gap-2 font-bold px-8 py-4 rounded-2xl text-base transition-all"
+                style={{
+                  background: 'linear-gradient(135deg, #FFD700 0%, #f5c400 100%)',
+                  color: '#1a0a02',
+                  boxShadow: '0 8px 24px rgba(255,215,0,0.4), 0 2px 4px rgba(0,0,0,0.3)',
+                }}>
+                Start Free Trial <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link to="/pricing"
+                className="inline-flex items-center justify-center font-semibold px-8 py-4 rounded-2xl text-base transition-all"
+                style={{
+                  background: 'rgba(255,255,255,0.08)',
+                  color: 'white',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  backdropFilter: 'blur(10px)',
+                }}>
+                View Plans
+              </Link>
+            </div>
+            <p className="text-white/30 text-xs mt-5">No credit card required · Setup in 5 minutes</p>
           </div>
-          <p className="text-brand-300 text-xs mt-4">No credit card required · Setup in 5 minutes</p>
         </div>
       </section>
 
