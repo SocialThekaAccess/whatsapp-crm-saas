@@ -92,7 +92,7 @@ const Contact = () => {
               </div>
             </div>
             <div className="bg-brand-800 rounded-2xl p-6 text-white">
-              <h3 className="font-bold mb-2">Need instant help?</h3>
+              <h3 className="font-bold text-white mb-2">Need instant help?</h3>
               <p className="text-brand-200 text-sm mb-4">Chat with us on WhatsApp for quick support.</p>
               <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer"
                 className="inline-block bg-yellow-400 hover:bg-yellow-500 text-brand-900 font-semibold px-4 py-2 rounded-lg text-sm transition-colors">
