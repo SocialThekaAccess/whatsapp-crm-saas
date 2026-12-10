@@ -136,24 +136,14 @@ const Home = () => {
 
       {/* ── Stats ────────────────────────────── */}
       <section className="py-16 px-4 sm:px-6" style={{ background: 'linear-gradient(135deg, #1a0a02 0%, #3B1A07 50%, #6B3410 100%)' }}>
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-5">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {STATS.map(s => (
-            <div key={s.label}
-              className="text-center py-8 px-4 rounded-2xl relative overflow-hidden"
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                backdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,215,0,0.2)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)',
-              }}>
-              {/* Inner glow */}
-              <div className="absolute inset-0 opacity-10 rounded-2xl"
-                style={{ background: 'radial-gradient(circle at 50% 0%, #FFD700, transparent 70%)' }} />
-              <p className="text-3xl md:text-4xl font-extrabold text-yellow-300 relative z-10"
-                style={{ textShadow: '0 0 20px rgba(255,215,0,0.5), 0 2px 4px rgba(0,0,0,0.5)' }}>
+            <div key={s.label}>
+              <p className="text-3xl md:text-4xl font-extrabold text-yellow-300"
+                style={{ textShadow: '0 0 20px rgba(255,215,0,0.4)' }}>
                 {s.number}
               </p>
-              <p className="text-white/60 text-sm mt-1 relative z-10">{s.label}</p>
+              <p className="text-white/60 text-sm mt-1">{s.label}</p>
             </div>
           ))}
         </div>
