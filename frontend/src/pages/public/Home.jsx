@@ -106,7 +106,6 @@ const Home = () => {
             Automate Your Business<br />
             with <span className="text-brand-700 relative">
               WhatsApp CRM
-              <span className="absolute -bottom-1 left-0 right-0 h-1 bg-yellow-400 rounded-full opacity-60" />
             </span>
           </h1>
 
