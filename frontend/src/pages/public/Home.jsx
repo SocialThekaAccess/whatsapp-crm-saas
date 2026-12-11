@@ -193,7 +193,7 @@ const Home = () => (
     </section>
 
     {/* ── Footer ───────────────────────────── */}
-    <footer style={{ background: '#1a0a02' }} className="py-10 px-4 sm:px-6">
+    <footer style={{ background: '#1a0a02' }} className="py-10 px-4 sm:px-8">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-brand-700 flex items-center justify-center">
@@ -201,12 +201,14 @@ const Home = () => (
           </div>
           <span className="font-bold text-white text-lg">AutoCRM</span>
         </div>
-        <div className="flex flex-wrap justify-center gap-6 text-sm text-white/40">
-          {['/features', '/pricing', '/about', '/contact', '/login'].map(p => (
-            <Link key={p} to={p} className="hover:text-yellow-300 capitalize">{p.replace('/', '')}</Link>
-          ))}
+        <div className="flex flex-wrap justify-center gap-6 text-sm">
+          <Link to="/features" className="text-white/70 hover:text-yellow-300 transition-colors">Features</Link>
+          <Link to="/pricing" className="text-white/70 hover:text-yellow-300 transition-colors">Pricing</Link>
+          <Link to="/about" className="text-white/70 hover:text-yellow-300 transition-colors">About</Link>
+          <Link to="/contact" className="text-white/70 hover:text-yellow-300 transition-colors">Contact</Link>
+          <Link to="/login" className="text-white/70 hover:text-yellow-300 transition-colors">Login</Link>
         </div>
-        <p className="text-white/20 text-xs">© {new Date().getFullYear()} AutoCRM.</p>
+        <p className="text-white/40 text-xs">© {new Date().getFullYear()} AutoCRM. All rights reserved.</p>
       </div>
     </footer>
   </div>
