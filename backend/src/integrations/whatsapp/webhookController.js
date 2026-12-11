@@ -80,5 +80,5 @@ async function processIncomingMessage(workspace, msg) {
   } catch { /* socket may not be ready */ }
 
   // Run chatbot/flow logic
-  await chatbotService.processIncoming(workspace._id, contact, body);
+  await chatbotService.processIncoming(workspace._id, contact, body, conversation._id);
 }
