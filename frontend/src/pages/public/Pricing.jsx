@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, CircleDot } from 'lucide-react';
+import { Check } from 'lucide-react';
+import PublicNavbar from '../../components/common/PublicNavbar';
 
 const plans = [
   {
@@ -22,18 +23,7 @@ const Pricing = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Navbar */}
-      <nav className="border-b border-stone-200 px-4 sm:px-6 h-16 flex items-center justify-between max-w-6xl mx-auto">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-brand-700 flex items-center justify-center">
-            <CircleDot className="w-3.5 h-3.5 text-white" />
-          </div>
-          <span className="font-bold text-brand-900">AutoCRM</span>
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link to="/login" className="text-sm font-medium text-stone-600 hover:text-brand-700">Login</Link>
-          <Link to="/register" className="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 py-2 rounded-lg text-sm transition-colors">Get Started</Link>
-        </div>
-      </nav>
+      <PublicNavbar />
 
       <div className="max-w-5xl mx-auto py-16 px-4 sm:px-6">
         <div className="text-center mb-12">
