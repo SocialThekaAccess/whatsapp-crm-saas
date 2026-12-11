@@ -48,7 +48,7 @@ const Home = () => {
 
       {/* ── Navbar ───────────────────────────── */}
       <nav className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-brand-700 flex items-center justify-center shadow">
               <CircleDot className="w-5 h-5 text-white" />
