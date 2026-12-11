@@ -3,9 +3,8 @@ const router = express.Router();
 const campaignController = require('../controllers/campaignController');
 const { protect } = require('../middleware/authMiddleware');
 const { requireWorkspace } = require('../middleware/tenantMiddleware');
-const { checkSubscription } = require('../middleware/subscriptionMiddleware');
 
-router.use(protect, requireWorkspace, checkSubscription);
+router.use(protect, requireWorkspace);
 
 router.get('/', campaignController.getAll);
 router.post('/', campaignController.create);
